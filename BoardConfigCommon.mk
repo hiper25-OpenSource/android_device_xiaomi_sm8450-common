@@ -204,11 +204,18 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
 DEVICE_MATRIX_FILE := hardware/qcom-caf/common/compatibility_matrix.xml
 
 DEVICE_MANIFEST_SKUS := taro diwali cape ukee
+
+PHONE_MANIFEST_FILE :=
+ifneq ($(TARGET_IS_TABLET),true)
+    PHONE_MANIFEST_FILE := $(COMMON_PATH)/vintf/manifest_phone.xml
+endif
+
 $(foreach sku, $(call to-upper, $(DEVICE_MANIFEST_SKUS)), \
     $(eval DEVICE_MANIFEST_$(sku)_FILES := \
         $(COMMON_PATH)/vintf/manifest.xml \
         $(COMMON_PATH)/vintf/manifest_xiaomi.xml \
         $(if $(TARGET_NFC_SUPPORTED_SKUS),$(COMMON_PATH)/vintf/manifest_no_nfc.xml,) \
+        $(PHONE_MANIFEST_FILE) \
     ))
 
 ifneq ($(TARGET_NFC_SUPPORTED_SKUS),)
